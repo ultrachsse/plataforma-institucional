@@ -13,14 +13,15 @@ return new class extends Migration
     {
         Schema::create('bitacoras', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('docente_id')->constrained('docentes')->onDelete('cascade');
-            $table->foreignId('curso_id')->constrained('cursos')->onDelete('cascade');
+            $table->foreignId('curso_id')->constrained('cursos')->onDelete('restrict');
+            $table->foreignId('asignatura_id')->constrained('asignaturas')->onDelete('restrict');
+            $table->foreignId('docente_id')->constrained('docentes')->onDelete('restrict');
             $table->date('fecha');
             $table->text('contenido');
+            $table->string('material_apoyo')->nullable();
             $table->text('observaciones')->nullable();
             $table->timestamps();
         });
-
     }
 
     /**

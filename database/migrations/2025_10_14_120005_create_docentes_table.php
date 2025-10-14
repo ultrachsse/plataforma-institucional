@@ -12,13 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('docentes', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('usuario_id')->constrained('users')->onDelete('cascade');
-            $table->string('especialidad');
-            $table->boolean('estado')->default(true);
+             $table->id();
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->string('rut')->unique();
+            $table->foreignId('asignatura_id')->constrained('asignaturas')->onDelete('restrict');
+            $table->string('telefono')->nullable();
             $table->timestamps();
-});
-
+        });
     }
 
     /**

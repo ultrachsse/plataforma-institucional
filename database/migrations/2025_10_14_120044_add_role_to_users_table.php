@@ -11,12 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('imagenes', function (Blueprint $table) {
-            $table->id();
-            $table->string('titulo');
-            $table->string('archivo');
-            $table->dateTime('fecha_subida');
-            $table->timestamps();
+        Schema::table('users', function (Blueprint $table) {
+    $table->enum('role', ['admin', 'docente'])->default('docente')->after('password');
 });
 
     }
@@ -26,6 +22,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('imagenes');
+        Schema::table('users', function (Blueprint $table) {
+            //
+        });
     }
 };

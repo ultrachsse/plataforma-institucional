@@ -11,8 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->enum('rol', ['admin', 'docente'])->default('docente')->after('password');
+        Schema::create('asignaturas', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->text('descripcion')->nullable();
+            $table->timestamps();
         });
     }
 
@@ -21,8 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('rol');
-        });
+        Schema::dropIfExists('asignaturas');
     }
 };
